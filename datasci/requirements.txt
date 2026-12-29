@@ -1,0 +1,8 @@
+ipython
+matplotlib
+numpy
+pandas
+plotly
+polars
+scipy
+seaborn

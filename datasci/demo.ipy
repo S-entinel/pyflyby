@@ -1,0 +1,10 @@
+# No import statements: pyflyby adds them, and loads sales_df on first use.
+weekly = sales_df.pivot_table(index="date", columns="product", values="revenue", aggfunc="sum")
+print(weekly.tail())
+
+sns.set_theme()
+ax = weekly.plot(figsize=(9, 4.5), title="Weekly revenue by product (sample data)")
+ax.set_ylabel("Revenue")
+plt.tight_layout()
+plt.savefig("sales_chart.png", dpi=150)
+print("Chart saved to sales_chart.png")

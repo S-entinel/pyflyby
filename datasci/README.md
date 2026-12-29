@@ -1,0 +1,50 @@
+# Data analysis starter
+
+A pyflyby setup for data work. It changes nothing outside this folder.
+
+## Setup
+
+From the repository root, in a virtual environment:
+
+```bash
+pip install . -r datasci/requirements.txt
+```
+
+## Run the demo
+
+```bash
+cd datasci
+./start.sh demo.ipy
+```
+
+This prints a weekly revenue table and writes `sales_chart.png`. The demo has
+no import statements.
+
+## Explore
+
+```bash
+./start.sh
+```
+
+Then use `sales_df`, `pd`, `np`, `plt`, `sns`, `px` or `pl` without importing
+them. `sales_df` is read from `data/sales.csv` (synthetic data) on first use.
+
+## What is here
+
+| File | Purpose |
+|---|---|
+| `.pyflyby` | Import aliases, and shipped entries to ignore |
+| `startup.py` | Lazy datasets |
+| `start.sh` | Starts IPython with both |
+| `demo.ipy` | Example analysis and chart |
+
+## Your own data
+
+Put a CSV in `data/` and copy the `add_import` block in `startup.py`.
+
+To use the import profile with `tidy-imports` on files elsewhere, run this from
+the repository root:
+
+```bash
+export PYFLYBY_PATH="-:$PWD/datasci/.pyflyby"
+```
