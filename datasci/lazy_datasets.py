@@ -4,10 +4,10 @@ Register each CSV in data/ as a dataset that loads on first use.
 An IPython extension, loaded by start.sh after the pyflyby extension.
 """
 
+from   pathlib                  import Path
 import re
-from pathlib import Path
 
-from pyflyby import add_import
+from   pyflyby                  import add_import
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 

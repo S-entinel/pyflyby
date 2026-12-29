@@ -29,6 +29,15 @@ no import statements.
 Then use `sales_df`, `pd`, `np`, `plt`, `sns`, `px` or `pl` without importing
 them. `sales_df` is read from `data/sales.csv` (synthetic data) on first use.
 
+## Tests
+
+From the repository root:
+
+```bash
+pip install "pytest>=9" pytest-xdist
+pytest --confcutdir=datasci datasci
+```
+
 ## What is here
 
 | File | Purpose |
@@ -37,8 +46,11 @@ them. `sales_df` is read from `data/sales.csv` (synthetic data) on first use.
 | `lazy_datasets.py` | Turns each CSV in `data/` into a lazy variable |
 | `start.sh` | Starts IPython with both |
 | `demo.ipy` | Example analysis and chart |
+| `test_lazy_datasets.py` | Tests for the dataset extension |
 
 ## Your own data
+
+Git ignores everything in `data/` except the sample file.
 
 Put a CSV in `data/` and restart. Each file becomes its own variable, loaded on
 first use. The names are listed at startup.
