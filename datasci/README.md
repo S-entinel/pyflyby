@@ -34,13 +34,23 @@ them. `sales_df` is read from `data/sales.csv` (synthetic data) on first use.
 | File | Purpose |
 |---|---|
 | `.pyflyby` | Import aliases, and shipped entries to ignore |
-| `startup.py` | Lazy datasets |
+| `lazy_datasets.py` | Turns each CSV in `data/` into a lazy variable |
 | `start.sh` | Starts IPython with both |
 | `demo.ipy` | Example analysis and chart |
 
 ## Your own data
 
-Put a CSV in `data/` and copy the `add_import` block in `startup.py`.
+Put a CSV in `data/` and restart. Each file becomes its own variable, loaded on
+first use. The names are listed at startup.
+
+| File | Variable |
+|---|---|
+| `customers.csv` | `customers_df` |
+| `web-traffic.csv` | `web_traffic_df` |
+| `2025 orders.csv` | `data_2025_orders_df` |
+
+Columns named `date` or ending in `_date` are parsed as dates where possible.
+If two files would get the same name, the second is skipped with a message.
 
 To use the import profile with `tidy-imports` on files elsewhere, run this from
 the repository root:
